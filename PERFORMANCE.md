@@ -2,26 +2,61 @@
 
 ## Baseline Measurements
 
-### Interaction A: Sort countries
+- Sort countries: 281.7ms
+- Search countries: 120.5ms
+- Change year: 18.5ms
+- Toggle column: 16.7ms
 
-- Commit duration: 4.9s
-- Render duration: 281.7ms
-- Screenshot: screenshots/baseline/sort-countries.png
+## Optimization 1: Memoized event handlers
 
-### Interaction B: Search countries
+Used `useCallback` for:
 
-- Commit duration: 5.2s
-- Render duration: 120.5ms
-- Screenshot: screenshots/baseline/search-countries.png
+- handleSearch
+- handleYearChange
+- handleSortFieldChange
+- handleSortOrderToggle
+- handleColumnToggle
+- handleModalToggle
 
-### Interaction C: Change year
+Result:
 
-- Commit duration: 5.9s
-- Render duration: 18.5ms
-- Screenshot: screenshots/baseline/change-year.png
+Reduced unnecessary function recreation on every render.
 
-### Interaction D: Toggle column
+## Optimization 2: Memoized filtering and sorting
 
-- Commit duration: 1.1s
-- Render duration: 16.7ms
-- Screenshot: screenshots/baseline/toggle-column.png
+Used `useMemo` in `CountryList`.
+
+Result:
+
+Filtering and sorting are recalculated only when dependencies change.
+
+## Optimization 3: Prevented unnecessary component rerenders
+
+Wrapped `CountryCard` with `React.memo`.
+
+Result:
+
+Country cards rerender only when props change.
+
+## Optimized Measurements
+
+- Sort countries: 26.7ms (from 281.7ms)
+- Search countries: 19.1ms (from 120.5ms)
+- Change year: 19.6ms (from 18.5ms)
+- Toggle column: 17.2ms (from 16.7ms)
+
+## Screenshots
+
+### Baseline
+
+- screenshots/baseline/sort-countries.png
+- screenshots/baseline/search-countries.png
+- screenshots/baseline/change-year.png
+- screenshots/baseline/toggle-column.png
+
+### Optimized
+
+- screenshots/optimized/sort-countries.png
+- screenshots/optimized/search-countries.png
+- screenshots/optimized/change-year.png
+- screenshots/optimized/toggle-column.png
